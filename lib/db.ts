@@ -75,7 +75,7 @@ export const db = {
 
   async deleteProduct(id: string): Promise<boolean> {
     const result = await sql`DELETE FROM products WHERE id = ${id}`;
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   },
 
   // Estoque

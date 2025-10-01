@@ -1,8 +1,9 @@
 import { NextRequest } from 'next/server';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import { getJWTSecret } from './config';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'seu-secret-super-secreto-aqui-mude-em-producao';
+const JWT_SECRET = getJWTSecret();
 
 export interface JWTPayload {
   username: string;

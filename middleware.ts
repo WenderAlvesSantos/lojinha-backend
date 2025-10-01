@@ -11,6 +11,8 @@ export function middleware(request: NextRequest) {
   const allowedOrigins = [
     'http://localhost:4200',
     'http://localhost:3000',
+    'https://lojinha-kaka-app.vercel.app',
+    'https://lojinha-backend-xblh.vercel.app',
     process.env.NEXT_PUBLIC_FRONTEND_URL
   ].filter(Boolean);
 

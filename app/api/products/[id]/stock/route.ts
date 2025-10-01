@@ -5,7 +5,7 @@ import { authenticateRequest } from '@/lib/auth';
 // PATCH /api/products/:id/stock - Atualizar estoque (protegido)
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = authenticateRequest(request);
@@ -17,17 +17,18 @@ export async function PATCH(
       );
     }
 
+    const { id } = await params;
     const body = await request.json();
     const { qtd, action } = body;
 
     let product;
 
     if (action === 'increment') {
-      product = await db.incrementStock(params.id, auth.username);
+      product = await db.incrementStock(id, auth.username);
     } else if (action === 'decrement') {
-      product = await db.decrementStock(params.id, auth.username);
+      product = await db.decrementStock(id, auth.username);
     } else if (qtd !== undefined) {
-      product = await db.updateStock(params.id, Number(qtd), auth.username);
+      product = await db.updateStock(id, Number(qtd), auth.username);
     } else {
       return NextResponse.json(
         { error: 'Forneça "qtd" ou "action" (increment/decrement)' },
@@ -51,4 +52,3 @@ export async function PATCH(
     );
   }
 }
-

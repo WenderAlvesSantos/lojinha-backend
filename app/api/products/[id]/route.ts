@@ -5,10 +5,11 @@ import { authenticateRequest } from '@/lib/auth';
 // GET /api/products/:id - Buscar produto por ID (público)
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const product = await db.getProductById(params.id);
+    const { id } = await params;
+    const product = await db.getProductById(id);
     
     if (!product) {
       return NextResponse.json(
@@ -30,7 +31,7 @@ export async function GET(
 // PATCH /api/products/:id - Atualizar produto (protegido)
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = authenticateRequest(request);
@@ -42,9 +43,10 @@ export async function PATCH(
       );
     }
 
+    const { id } = await params;
     const updates = await request.json();
     
-    const product = await db.updateProduct(params.id, updates);
+    const product = await db.updateProduct(id, updates);
     
     if (!product) {
       return NextResponse.json(
@@ -66,7 +68,7 @@ export async function PATCH(
 // DELETE /api/products/:id - Deletar produto (protegido)
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const auth = authenticateRequest(request);
@@ -78,7 +80,8 @@ export async function DELETE(
       );
     }
 
-    const success = await db.deleteProduct(params.id);
+    const { id } = await params;
+    const success = await db.deleteProduct(id);
     
     if (!success) {
       return NextResponse.json(
@@ -96,4 +99,3 @@ export async function DELETE(
     );
   }
 }
-
